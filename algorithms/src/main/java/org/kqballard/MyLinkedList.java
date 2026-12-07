@@ -10,7 +10,7 @@ public class MyLinkedList {
 		Node next = null;
 	}
 	
-	public void push(int item) {
+	public MyLinkedList push(int item) {
 		
 		Node newNode = new Node();
 		newNode.data = item;
@@ -21,9 +21,10 @@ public class MyLinkedList {
 			tail = newNode;
 		}
 		head = newNode;
+		return this;
 	}
 	
-	public void append(int item) {
+	public MyLinkedList append(int item) {
 		
 		Node newNode = new Node();
 		newNode.data = item;
@@ -37,6 +38,7 @@ public class MyLinkedList {
 			tail.next = newNode;
 		}
 		tail = newNode;
+		return this;
 	}
 	
 	public Node pop() {
@@ -104,11 +106,11 @@ public class MyLinkedList {
 		return false;
 	}
 
-	public void reverse() {
+	public MyLinkedList reverse() {
 		
 		Node current = head;
 		Node previous = null;
-		Node next = null;
+		Node next;
 		tail = current;
 		while (current != null) {
 			next = current.next;
@@ -117,5 +119,6 @@ public class MyLinkedList {
 			current = next;
 		}
 		head = previous;
+		return this;
 	}
 }
