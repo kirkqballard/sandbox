@@ -14,310 +14,276 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import java.util.stream.Stream;
 
 import org.kqballard.MyBinaryTree.NodeSide;
 import org.kqballard.MyLinkedList.Node;
 
 public class AlgorithmsMain {
 
-	int central_sales_region_Summer_2005_gross_sales [];
-	public static void main(String[] args) {
-		
-		/*
-		 *  Find n minimum elements
-		 *  
-		 *  Sort unique values in array and take first n
-		 *  Stream distinct, sorted and limit does the job
-		 */
+	static void main(String[] args) {
+
+        int[] arr0 = { 114, 114, 669, 996, 114, 336, 6547, 669, 225, 336, 669, 996, 669, 225 };
 		int limit = 2;
-		int[] arr0 = { 114, 114, 669, 996, 114, 336, 6547, 669, 225, 336, 669, 996, 669, 225 };
-		int[] mins = IntStream.of(arr0).distinct().sorted().limit(limit).toArray();
-		System.out.println("Min: " + mins[0] + ", Second Min: " + mins[1]);
-		
-		/*
-		 *  Find non-repeating element
-		 *  
-		 *  Hold repeats in list
-		 *  Iterate array from start
-		 *  Iterate array a second time starting from next element after first iteration index
-		 *  If end of second iteration is complete without an element equal to element from
-		 *  first iteration, then element from first iteration is non-repeating
-		 */
-		List<Integer> repeats = new ArrayList<>();
-		for (int i = 0; i < arr0.length; i++) {
-			if (repeats.contains(arr0[i])) {
-				continue;
-			}
-			int j;
-			for (j = i + 1; j < arr0.length; j++) {
-				if (!repeats.contains(arr0[j]) && arr0[i] == arr0[j]) {
-					repeats.add(arr0[i]);
-					break;
-				}
-			}
-			if (j == arr0.length) {
-				// Non-repeating
-				System.out.println("Found a non-repeat: " + arr0[i]);
-				break;
-			}
-		}
-		
-		/*
-		 *  Merge sorted arrays
-		 *  
-		 */
+		findMinElements(arr0, limit);
+
+		findNonRepeatingElements(arr0);
+
 		int[] arr1 = { 114, 336, 669, 996, 2048 };
 		int[] arr2 = { 225, 452, 669, 888, 6547, 9105 };
-		Integer[] arr3 = new Integer[arr1.length + arr2.length];
-		int i = 0;
-		int j = 0;
-		int k = 0;
-		int val;
-		while (i < arr1.length || j < arr2.length) {
-			if (i < arr1.length && j < arr2.length) {
-				// // Not at the end of either - keep checking
-				// Put smaller value into merge array and move to next element in that array
-				if (arr1[i] < arr2[j]) {
-					arr3[k] = arr1[i++];
-				}
-				else {
-					arr3[k] = arr2[j++];
-				}
-			}
-			else if (i < arr1.length) {
-				// Reached end of second array so add the rest of first array to merge array
-				arr3[k] = arr1[i++];
-			}
-			else {
-				// Reached end of first array so add the rest of second array to merge array
-				arr3[k] = arr2[j++];
-			}
-			k++;
-		}
+		mergeSortedArrays(arr1, arr2);
+
+		reverseLinkedList(Arrays.asList(1, 2, 2, 4, 5, 6, 6, 7, 8, 9, 10));
+
+		trackMinValueOfStack(100);
+
+		countOccurrences(2, 100);
+
+		addLinkedLists();
+
+		findLargestElements(3);
+
+		//str1: "lrbbmqbhcdarzowkk";
+		//str2: "hnwnkuewhsqmgbbuqcljj";
+		//str1: "lrbbmqbhcdarzowkkyhiddqscdxrjmowfrx";
+		//str2: "hnwnkuewhsqmgbbuqcljjivswmdkqtbxixmvtrrb";
+		//str1: "lrbbmqbhcdarzowkkyhiddqscdxrjmowfrxsjybldbefsarcbynecdyggxxpklorellnmpapqfwkhopkmcoq";
+		//str2: "hnwnkuewhsqmgbbuqcljjivswmdkqtbxixmvtrrbljptnsnfwzqfjmafadrrwsofsbcnuvqhffbsaqxwpqcaceh";
+		calculateEditDistance("Saturday", "Sunday");
+
+		int[] arr5 = { 114, 59, 126, 101, 78, 98, 107, 134, 123, 123, 141, 109, 93, 110 };
+
+		solveStockSpanProblem(arr5);
+
+		findNextLargerElement(arr5);
+
+		findMaxContiguousSubArrays(arr5);
+
+		findLargestNumber(arr5);
+
+		findSmallestWindow("zoomlazapzo", "oza");
+
+		findBooleanParentheses("T|T&F^T");
+
+		findPythagoreanTriplet(new int[] {2, 5, 7, 4, 6, 3});
+
+		findSumOfElements(new Integer[] {2, 5, 7, 4, 10, 3}, 11);
+
+		findConnectedIslands(new int[]{1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1});
+
+		doBinaryTreeStuff();
+
+		countEdgesInShortestPath(100);
+
+		findFactorial(20);
+
+        findFibbonacciElement(9);
+
+        isPalindrome("dabefcebads");
 		
-		System.out.println("Merged sorted arrays: " + Arrays.asList(arr3).toString());
+        isKPalindrome("dabefcebads", 2);
+
+		findDuplicates(new int[] {1, 3, 4, 3, 5, 4, 100, 100});
+
+		// LRU Cache
+		LRUCache cache = new LRUCache(3);
+		cache.set(1, 2);
+		cache.set(2, 3);
+		cache.set(1, 5);
+		cache.set(4, 5);
+		cache.set(6, 7);
+		System.out.println("LRU cache: " + cache.get(4));
+		System.out.println("LRU cache: " + cache.get(1));
+		System.out.println();
 		
-		// Reverse groups of items in linked list
-		LinkedList<Integer> l1 = new LinkedList<Integer>();
-		l1.addAll(Arrays.asList(new Integer[]{1, 2, 2, 4, 5, 6, 6, 7, 8, 9, 10}));
-		LinkedList<Integer> l2 = (LinkedList<Integer>) l1.clone();
-		int partSize = 3;
-		int partNums = (int) Math.ceil((double)l1.size() / partSize);
-		int[][] arrMain = new int[partNums][partSize];
-		int partIndex = partSize - 1;
-		int partNum = 0;
-		int offset = 0;
-		Iterator<Integer> iter = l1.iterator();
-		while (iter.hasNext()) {
-			int elem = iter.next();
-			//arrMain[partNum][partIndex--] = elem;
-			while (partIndex >= l1.size()) partIndex--;
-			l2.set(partIndex--, elem);
-			// This part is reversed - move on to next part
-			if (partIndex < 0 || partIndex <= (offset - partSize)) {
-				partNum++;
-				offset = ((partNum + 1) * partSize) - 1;
-				partIndex = offset;
-			}
-		}
+		// Remove loop from linked list
+		MyLinkedList list = new MyLinkedList();
+		list.push(1);
+		list.append(3);
+		list.append(4);
+		list.loopLastToPosition(1);
+		System.out.println("Tree has loop: " + list.hasLoop());
+		System.out.println();
 		
-		// Put the reversed parts back into linked list
-//		for (int x = 0; x < partNums; x++) {
-//			for (int y = 0; y < partSize; y++) {
-//				l2.add(arrMain[x][y]);
-//			}
-//		}
+		// Merge sort
+		int mergeAndSearchArr[] = { 5, 14, 121, -77, 13, 49, 1, 10, 57, 95, 4, -100, 200, 330 };
+		MySort.mergeSort(mergeAndSearchArr, 0, mergeAndSearchArr.length - 1);
+		printArray("Merge sort: ", mergeAndSearchArr);
+		System.out.println();
 		
-		System.out.println(l2.toString());
+		// Binary search
+		int index = MySearch.binarySearch(mergeAndSearchArr, 5, 0, mergeAndSearchArr.length - 1);
+		System.out.println("Binary search recursive: " + index);
+		index = MySearch.binarySearch(mergeAndSearchArr, 5);
+		System.out.println("Binary search loop: " + index);
 		System.out.println();
 
-		// Special stack that tracks min value
-		SpecialStack stack = new SpecialStack(100);
-		int z;
-		for (z = 0; z < 100; z++) {
-			int item = (int) Math.round(Math.random() * 10 * Math.random() * 100);
-			System.out.println("Pushed: " + stack.push(item));
-		}
-		System.out.println("Initial min: " + stack.getMin());
-		for (z = 0; z < 100; z++) {
-			System.out.println("Min: " + stack.getMin() + ", Popped: " + stack.pop());
-		}
+		calculateFrequency(new int[] {-5,-3,0,1,3,3,3,3,4,5}, 3);
+
+		String[] anagrams = new String[] {"cat", "dog", "tac", "god", "act",  "tom marvolo riddle ","abc", "def",  "cab", "fed", "clint eastwood ", "i am lord voldemort", "elvis", "old west action",  "lives"};
+		findAndGroupAnagrams(anagrams);
+
+		// Reverse linked list
+		MyLinkedList ll = new MyLinkedList()
+				.push(9)
+				.push(5)
+				.push(4)
+				.push(3)
+				.push(7)
+				.push(2)
+				.push(1)
+				.reverse();
+
+		// Compound roots?
+		String[] strs = new String[] {"rockstar", "tar", "rocks", "star", "stars", "star", "highway", "superhighway", "super", "way", "supper", "ways"};
+		System.out.println("Compound roots: " + findCompoundRoots(strs));
 		System.out.println();
+
+//		str = "          ".trim();
+//		long lnum = Long.parseLong(str);
 		
-		// Count number of times a digit appears in series of numbers
-		int digit = 2;
-		int max = 100;
-		final StringBuilder s = new StringBuilder();
-		IntStream.rangeClosed(0, max).forEach(num -> s.append(num));
-		System.out.println("Digits as string: " + s.toString());
-		System.out.println("Count of " + digit + ": " + s.chars().filter(c -> Character.getNumericValue(c) == digit).count());
+		// Search sorted matrix
+		int[][] matrix = new int[][]	{{6, 9, 10, 11, 12, 13},
+	          							{14, 15, 17, 20, 22, 25},
+	          							{27, 28, 30, 31, 32, 35},
+	          							{38, 39, 46, 51, 77, 80}};
+
+		// This has an infinite loop - need to fix
+//		findInSortedMatrix(matrix, 46);
+
+		// Grecian dial puzzle
+		solveGrecianDialPuzzle();
+	}
+
+	/*
+	 * Solve the Grecian dial puzzle
+	 *
+	 * TBD
+	 */
+	private static void solveGrecianDialPuzzle() {
+
+		int[] addends = new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26};
+		findAllWithSum(42, addends);
+
+		List<List<Integer>> rings = new ArrayList<>();
+		List<Integer> ring1 = Arrays.asList(3, 4, 6, 7, 8, 10, 11, 13, 14, 15, 17, 21);
+		List<Integer> ring2 = Arrays.asList(3, 4, 7, 8, 9, 11, 12, 14, 15, 18, 20, 21, 26);
+		List<Integer> ring3 = Arrays.asList(2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 19, 21, 22, 26);
+		List<Integer> ring4 = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16);
+		rings.add(ring1);
+		rings.add(ring2);
+		rings.add(ring3);
+		rings.add(ring4);
+
+		Map<Integer, List<List<Integer>>> rays = solveGrecianDial();
+//		System.out.println("Total possible combinations: " + rays.values().stream().map(list -> list.size()).mapToInt(size -> size).sum());
+//
+//		rays.entrySet().forEach(e -> {
+//			System.out.println("Ring 4 value: " + e.getKey() + ", combinations: " + e.getValue().size());
+//			System.out.println(e.getValue());
+//		});
+	}
+
+	private static void findFibbonacciElement(int n) {
+
+		/*
+		 * Find the nth element in the Fibbonacci series
+		 */
+		int j;
+		int[] lookup = new int[n +1];
+		for (j = 0; j < n + 1; j++) lookup[j] = -1; // Initializing the look up table to have -1
+		System.out.println(n + "th Fibbonacci: " + fibonacci(n, lookup));
 		System.out.println();
-		
-		// Add numbers represented by linked lists
-		MyLinkedList list1 = new MyLinkedList();
-		MyLinkedList list2 = new MyLinkedList();
-		
-		// 3459 & 127
-		list1.push(9);
-		list1.push(5);
-		list1.push(4);
-		list1.push(3);
-		list2.push(7);
-		list2.push(2);
-		list2.push(1);
-		
-		System.out.println("List1: " + list1.toString());
-		System.out.println("List2: " + list2.toString());
-		
-		MyLinkedList sumList = addTwoLists(list1, list2);
-		System.out.println("List1 + List2: " + sumList.toString());
+	}
+
+	private static void doBinaryTreeStuff() {
+		int val;
+		// Binary tree stuff - start
+		MyBinaryTree tree = sizeOfBinaryTree(new int[]{6, 4, 8, 3, 9, 7, 5, 2, 10, 1, 23, 13, 17, 14, 21, 19, 24, 12});
+
+		// Find the number of leaves in a binary tree
+		int treeLeaves = leavesOfTree(tree.root());
+		System.out.println("Leaves of tree: " + treeLeaves);
 		System.out.println();
-		
-		// Print given number of largest elements in an array (with stream and with priority queue)
-		int[] arr4 = { 114, 59, 669, 996, 1024, 336, 6547, 432, 225, 336, 669, 996, 888, 226 };
-		int numLargest = 3;
-		int[] largest = IntStream.of(arr4).sorted().skip(arr4.length - numLargest).toArray();
-		s.setLength(0);
-		i = numLargest - 1;
-		while (i >= 0) {
-			s.append(largest[i--]).append(" ");
-		}
-		System.out.println(numLargest + " largest: " + s.toString());
+
+		// Find given value/node in a binary tree
+		val = 0;
+		MyBinaryTree.Node node = tree.find(val);
+		System.out.println("Find node " + val + ": " + (node != null ? node.value : "not found"));
 		System.out.println();
-		
-		Queue<Integer> q = new PriorityQueue<>(arr4.length, Collections.reverseOrder());
-		
-		largest = new int[numLargest];
-		for (i = 0; i < arr4.length; i++) {
-			q.add(arr4[i]);
-		}
-		s.setLength(0);
-		for (i = 0; i < numLargest; i++) {
-			s.append(q.poll()).append(" ");
-		}
-		System.out.println(numLargest + " largest: " + s.toString());
+
+		// Is binary tree BST
+		MyBinaryTree tree2 = new MyBinaryTree();
+		tree2.add(5);
+		tree2.add(NodeSide.LEFT, 5, 1);
+		tree2.add(NodeSide.RIGHT, 5, 4);
+		tree2.add(NodeSide.LEFT, 1, 2);
+		tree2.add(NodeSide.RIGHT, 1, 7);
+		tree2.add(NodeSide.LEFT, 4, 3);
+		tree2.add(NodeSide.RIGHT, 4, 6);
+		tree2.add(NodeSide.RIGHT, 6, 9);
+		tree2.add(NodeSide.LEFT, 9, 0);
+		boolean bst = treeIsBST(tree2.root());
+		System.out.println("Is BST: " + bst);
 		System.out.println();
-		
-		// Stock span problem
-		int[] arr5 = { 114, 59, 126, 101, 78, 98, 107, 134, 123, 123, 141, 109, 93, 110 };
-		Integer[] spans = new Integer[arr5.length];
-		for (i = arr5.length - 1; i >= 0; i--) {
-			int currVal = arr5[i];
-			j = i - 1;
-			int span = 1;
-			while (j >= 0 && arr5[j--] <= currVal) {
-				span++;
-			}
-			spans[i] = span;
-		}
-		s.setLength(0);
-		Arrays.asList(spans).forEach(sp -> s.append(sp).append(" "));
-		System.out.println("Spans: " + s.toString());
+
+		// Binary tree height
+		System.out.println("Height: " + tree2.height(tree2.root()));
 		System.out.println();
-		
-		// Next larger element in array
-		Integer[] nextLarger = new Integer[arr5.length];
-		for (i = 0; i < arr5.length; i++) {
-			j = i + 1;
-			while (j < arr5.length && arr5[j] <= arr5[i]) {
-				j++;
-			}
-			nextLarger[i] = j < arr5.length ? arr5[j] : -1;
-		}
-		System.out.println("Next larger: " + Arrays.asList(nextLarger));
+
+		// Binary tree level order traversal
+		System.out.println("Level order: " + tree2.levelOrder(tree2.root()).values());
 		System.out.println();
-		
-		// Edit distance of two strings
-		String str1 = "Saturday";
-		String str2 = "Sunday";
-		//str1 = "lrbbmqbhcdarzowkk";
-		//str2 = "hnwnkuewhsqmgbbuqcljj";
-		//str1 = "lrbbmqbhcdarzowkkyhiddqscdxrjmowfrx";
-		//str2 = "hnwnkuewhsqmgbbuqcljjivswmdkqtbxixmvtrrb";
-		//str1 = "lrbbmqbhcdarzowkkyhiddqscdxrjmowfrxsjybldbefsarcbynecdyggxxpklorellnmpapqfwkhopkmcoq";
-		//str2 = "hnwnkuewhsqmgbbuqcljjivswmdkqtbxixmvtrrbljptnsnfwzqfjmafadrrwsofsbcnuvqhffbsaqxwpqcaceh";
-		System.out.println("Edit distance: " + editDistance(str1, str2));
+
+		// Vertical order of binary tree
+//		tree2 = new MyBinaryTree();
+//		System.out.println("Vertical order of tree: " + tree2.verticalOrder());
+//		System.out.println();
+
+		// Max difference between node and its ancestor
+		System.out.println("Max difference: " + maxDiffNodes(tree2.root(), tree2.root().value, 0));
 		System.out.println();
-		
-		// Max of contiguous sub arrays
-		int subArrSize = 3;
-		List<Integer> maxVals = new ArrayList<>();
-		i = 0;
-		while (i + subArrSize <= arr5.length) {
-			// Get the sub array
-			maxVals.add(IntStream.of(Arrays.copyOfRange(arr5, i, i++ + subArrSize)).max().getAsInt());
-		}
-		System.out.println("Max values: " + maxVals);
+		// Binary tree stuff - end
+	}
+
+	private static void countEdgesInShortestPath(int n) {
+
+		/*
+		 * Count the number of edges in shortest path 1 to n given constraints
+		 */
+		Map<Integer, List<MyPair<Integer, Integer>>> graph = new HashMap<>();
+		IntStream.rangeClosed(1, n).boxed().forEach(x -> graph.put(x, new ArrayList<MyPair<Integer, Integer>>()));
+		graph.keySet().stream().forEach(x -> {
+			List<MyPair<Integer, Integer>> edges = graph.get(x);
+			edges.addAll(IntStream.rangeClosed(1, n).boxed().filter(y -> y != x).filter(y -> (y == x + 1|| y == x * 3)).map(y -> new MyPair<Integer, Integer>(y, 0)).collect(Collectors.toList()));
+		});
+		System.out.println("Edges in shortest path: " + countSteps(graph, 1, 0, n));
 		System.out.println();
-		
-		// Smallest window of string containing all characters
-		str1 = "zoomlazapzo";
-		str2 = "oza";
-		char[] chars1 = new char[str1.length()];
-		char[] chars2 = new char[str2.length()];
-		str1.getChars(0, str1.length(), chars1, 0);
-		str2.getChars(0, str2.length(), chars2, 0);
-		List<String> split2 = Arrays.asList(str2.split(""));
-		subArrSize = str2.length();
-		i = 0;
-		String window = "";
-		// Scan str1 in pieces starting from length of str2 and growing until/if all characters found
-		while (window.isEmpty() && subArrSize < chars1.length) {
-			while (i + subArrSize <= chars1.length) {
-				// Check forward sub arrays
-				List<String> str3 = Arrays.asList(String.copyValueOf(chars1, i++, subArrSize).split(""));
-				if (str3.containsAll(split2)) {
-					window = str3.stream().reduce("", (a, b) -> a.concat(b));
-					break;
-				}
-			}
-			i = 0;
-			subArrSize++;
-		}		
-		System.out.println("Smallest window: " + window);
+	}
+
+	private static void findLargestNumber(int[] nums) {
+
+		/*
+		 * Find the largest number that can be created from an array of numbers
+		 */
+		printArray("Array values: ", nums);
+		StringBuilder s = new StringBuilder();
+		// Sort numbers descending as strings
+		List<String> l = IntStream.of(nums).boxed().map(num -> String.valueOf(num)).sorted((string1, string2) -> string2.compareTo(string1)).collect(Collectors.toList());
+		l.forEach(num -> s.append(num));
+		System.out.println("Largest number: " + s.toString());
+		System.out.println("Largest number: " + largestNumber(nums));
 		System.out.println();
-		
-		// Boolean parenthesization
-		str1 = "T|T&F^T";
-		int strLen = str1.length();
-		int dp[][][]=new int[2][strLen][strLen];
-		char s1[] = str1.toCharArray();
-		for (i = 0; i < 2; i++) {
-			for (j = 0; j < strLen; j++) {
-				for (k = 0; k < strLen; k++) {
-					dp[i][j][k]= -1;
-				}
-			}
-		}
-		
-		int numTrue = booleanParentheses(str1, 0, strLen - 1, true, dp);
-		System.out.println("Parentheses true: " + numTrue);
-		System.out.println();
-		
-		// Pythagorean triplet
-		Integer[] nums = new Integer[] {2, 5, 7, 4, 6, 3};
-		// Convert each element to its square
-		List<Integer> squares = Stream.of(nums).map(n -> n * n).collect(Collectors.toList());
-		boolean triplet = false;
-		// See if sum of any two equals any of the others
-		i  = 0;
-		while (!triplet && i < squares.size()) {
-			for (j = i + 1; j < squares.size(); j++) {
-				if (squares.contains(squares.get(i) + squares.get(j))) {
-					triplet = true;
-					break;
-				}
-			}
-			i++;
-		}
-		System.out.println("Pythagorean triplet: " + triplet);
-		System.out.println();
-		
-		// Find sum of two elements in array
-		nums = new Integer[] {2, 5, 7, 4, 10, 3};
+	}
+
+	private static void findSumOfElements(Integer[] nums, int sum) {
+
+		/*
+		 * Find given sum of two elements in array
+		 */
+		printArray("Array values: ", Arrays.stream(nums).mapToInt(Integer::intValue).toArray());
 		boolean foundSum = false;
-		int sum = 11;
+		int j;
+		int i;
 		i  = 0;
 		while (!foundSum && i < nums.length) {
 			for (j = i + 1; j < nums.length; j++) {
@@ -335,6 +301,7 @@ public class AlgorithmsMain {
 		Collections.sort(numsList);
 		int left = 0;
 		int right = numsList.size() - 1;
+		int val;
 		while (right >= left) {
 			val = numsList.get(left) + numsList.get(right);
 			if (sum < val) {
@@ -361,217 +328,462 @@ public class AlgorithmsMain {
 				break;
 			}
 		}
-		 
-		// Connected islands
-		ArrayList<Integer> A = new ArrayList<Integer>();
-		A.addAll(Stream.of(new Integer[]{1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1}).collect(Collectors.toList()));
+	}
+
+	private static void findMaxContiguousSubArrays(int[] arr) {
+
+		/*
+		 * Find the maximum contiguous sub arrays in given array of numbers
+		 */
+		int subArrSize = 3;
+		List<Integer> maxVals = new ArrayList<>();
+		int i = 0;
+		while (i + subArrSize <= arr.length) {
+			// Get the sub array
+			maxVals.add(IntStream.of(Arrays.copyOfRange(arr, i, i++ + subArrSize)).max().getAsInt());
+		}
+		System.out.println("Max values: " + maxVals);
+		System.out.println();
+	}
+
+	private static void findNextLargerElement(int[] arr) {
+
+		/*
+		 * Find the next larger element in array
+		 */
+		printArray("Array values: ", arr);
+		Integer[] nextLarger = new Integer[arr.length];
+		int i;
+		int j;
+		for (i = 0; i < arr.length; i++) {
+			j = i + 1;
+			while (j < arr.length && arr[j] <= arr[i]) {
+				j++;
+			}
+			nextLarger[i] = j < arr.length ? arr[j] : -1;
+		}
+		System.out.println("Next larger: " + Arrays.asList(nextLarger));
+		System.out.println();
+	}
+
+	private static MyBinaryTree sizeOfBinaryTree(int[] values) {
+
+		/*
+		 * Calculate the size of a binary tree
+		 */
+		printArray("Binary tree values: ", values);
+		MyBinaryTree tree = new MyBinaryTree();
+		IntStream.of(values).forEach(v -> tree.add(v));
+		int treeSize = sizeOfTree(tree.root());
+		System.out.println("Size of tree: " + treeSize);
+		System.out.println();
+		return tree;
+	}
+
+	private static void findConnectedIslands(int[] values) {
+
+		/*
+		 * Find connected islands in a list of numbers representing a 2D grid of 1s and 0s
+		 */
+		printArray("Array values: ", values);
+		ArrayList<Integer> A = new ArrayList<>();
+		A.addAll(IntStream.of(values).boxed().collect(Collectors.toList()));
 		int N = 4;
 		int M = 5;
 		int islands = findConnectedIslands(A, N, M);
 		System.out.println("Connected islands: " + islands);
 		System.out.println();
-		
-		// Size of binary tree
-		MyBinaryTree tree = new MyBinaryTree();
-		IntStream.of(new int[]{6, 4, 8, 3, 9, 7, 5, 2, 10, 1, 23, 13, 17, 14, 21, 19, 24, 12}).forEach(v -> tree.add(v));
-		int treeSize = sizeOfTree(tree.root());
-		System.out.println("Size of tree: " + treeSize);
-		System.out.println();
-		
-		// Leaves in binary tree
-		int treeLeaves = leavesOfTree(tree.root());
-		System.out.println("Leaves of tree: " + treeLeaves);
-		System.out.println();
-		
-		// Find value/node in binary tree
-		val = 0;
-		MyBinaryTree.Node node = tree.find(val);
-		System.out.println("Find node " + val + ": " + (node != null ? node.value : "not found"));
-		System.out.println();
-		
-		// Is binary tree BST
-		MyBinaryTree tree2 = new MyBinaryTree();
-		tree2.add(5);
-		tree2.add(NodeSide.LEFT, 5, 1);
-		tree2.add(NodeSide.RIGHT, 5, 4);
-		tree2.add(NodeSide.LEFT, 1, 2);
-		tree2.add(NodeSide.RIGHT, 1, 7);
-		tree2.add(NodeSide.LEFT, 4, 3);
-		tree2.add(NodeSide.RIGHT, 4, 6);
-		tree2.add(NodeSide.RIGHT, 6, 9);
-		tree2.add(NodeSide.LEFT, 9, 0);
-		boolean bst = treeIsBST(tree2.root());
-		System.out.println("Is BST: " + bst);
-		System.out.println();
-		
-		// Edges in shortest path 1 to n given constraints
-		int n = 100;
-		Map<Integer, List<MyPair<Integer, Integer>>> graph = new HashMap<>();
-		IntStream.rangeClosed(1, n).boxed().forEach(x -> graph.put(x, new ArrayList<MyPair<Integer, Integer>>()));
-		graph.keySet().stream().forEach(x -> {
-			List<MyPair<Integer, Integer>> edges = graph.get(x);
-			edges.addAll(IntStream.rangeClosed(1, n).boxed().filter(y -> y != x).filter(y -> (y == x + 1|| y == x * 3)).map(y -> new MyPair<Integer, Integer>(y, 0)).collect(Collectors.toList()));
-		});
-		System.out.println("Edges in shortest path: " + countSteps(graph, 1, 0, n));
-		System.out.println();
-		
-		// Largest number created from list of numbers
-		s.setLength(0);
-		// Sort numbers descending as strings
-		List<String> l = IntStream.of(arr5).boxed().map(num -> String.valueOf(num)).sorted((string1, string2) -> string2.compareTo(string1)).collect(Collectors.toList());
-		l.forEach(num -> s.append(num));
-		System.out.println("Largest number: " + s.toString());
-		System.out.println("Largest number: " + largestNumber(arr5));
-		System.out.println();
-		
-		// Binary tree height
-		System.out.println("Height: " + tree2.height(tree2.root()));
-		System.out.println();
-		
-		// Binary tree level order traversal
-		System.out.println("Level order: " + tree2.levelOrder(tree2.root()).values());
-		System.out.println();
-		
-		// Max difference between node and its ancestor
-		System.out.println("Max difference: " + maxDiffNodes(tree2.root(), tree2.root().value, 0));
-		System.out.println();
-		
-		// Factorial
-		i = 20;
-		System.out.println(i + " factorial: " + factorial(i));
-		System.out.println();
-		
-		// Fibonacci
-		i = 9;
-	    int[] lookup = new int[i+1]; 
-	    for (j = 0; j < i + 1; j++) lookup[j] = -1; // Initializing the look up table to have -1
-		System.out.println(i + " fibonacci: " + fibonacci(i, lookup));
-		System.out.println();
-
-		// Palindrome
-		String str = "dabefcebads";
-		System.out.println(str + " palindrome: " + palindrome(str));
-		System.out.println();
-		
-		// K-Palindrome
-		k = 2;
-		System.out.println(str + " k-palindrome " + k + ": " + kPalindrome(str, k));
-		System.out.println();
-		
-		// LRU Cache
-		LRUCache cache = new LRUCache(3);
-		cache.set(1, 2);
-		cache.set(2, 3);
-		cache.set(1, 5);
-		cache.set(4, 5);
-		cache.set(6, 7);
-		System.out.println("LRU cache: " + cache.get(4));
-		System.out.println("LRU cache: " + cache.get(1));
-		System.out.println();
-		
-		// Remove loop from linked list
-		list2 = new MyLinkedList();
-		list2.push(1);
-		list2.append(3);
-		list2.append(4);
-		list2.loopLastToPosition(1);
-		System.out.println("Tree has loop: " + list2.hasLoop());
-		System.out.println();
-		
-		// Merge sort
-		int arr[] = { 5, 14, 121, -77, 13, 49, 1, 10, 57, 95, 4, -100, 200, 330 };
-		MySort.mergeSort(arr, 0, arr.length - 1);
-		System.out.println("Merge sort: " + IntStream.of(arr).boxed().collect(Collectors.toList()));
-		System.out.println();
-		
-		// Binary search
-		int index = MySearch.binarySearch(arr, 5, 0, arr.length - 1);
-		System.out.println("Binary search recursive: " + index);
-		index = MySearch.binarySearch(arr, 5);
-		System.out.println("Binary search loop: " + index);
-		System.out.println();
-		
-		// Find and group anagrams in an array of strings
-		String[] anagrams = new String[] {"cat", "dog", "tac", "god", "act",  "tom marvolo riddle ","abc", "def",  "cab", "fed", "clint eastwood ", "i am lord voldemort", "elvis", "old west action",  "lives"};
-		List<String> groupedAnagrams = findAndGroupAnagrams(anagrams);
-		System.out.println("Grouped anagrams: " + groupedAnagrams);
-		System.out.println();
-		
-		// Reverse linked list
-		MyLinkedList ll = new MyLinkedList();
-		ll.push(9);
-		ll.push(5);
-		ll.push(4);
-		ll.push(3);
-		ll.push(7);
-		ll.push(2);
-		ll.push(1);
-		ll.reverse();
-
-		// Palindrome
-		String[] strs = new String[] {"rockstar", "tar", "rocks", "star", "stars", "star", "highway", "superhighway", "super", "way", "supper", "ways"};
-		System.out.println(str + " palindrome: " + findCompoundRoots(strs));
-		System.out.println();
-		
-		// Duplicates in an array
-		arr = new int[] {1, 3, 4, 3, 5, 4, 100, 100};
-		List<Integer> dups = findDuplicates(arr);
-		System.out.println("Duplicates: " + dups);
-		System.out.println();
-		
-		str = "          ".trim();
-//		long lnum = Long.parseLong(str);
-		
-		// Search sorted matrix
-		int[][] matrix = new int[][]	{{6, 9, 10, 11, 12, 13},
-	          							{14, 15, 17, 20, 22, 25},
-	          							{27, 28, 30, 31, 32, 35},
-	          							{38, 39, 46, 51, 77, 80}};
-		int target = 67;
-		System.out.println("Search sorted matrix for " + target + ": " + findInSortedMatrix(matrix, target));
-		System.out.println();
-		
-	    arr = new int[] {-5,-3,0,1,3,3,3,3,4,5};
-	    int key = 3;
-	    System.out.println("The key \""+ key + "\" occurs " + calcFreq(arr, key) + " times in the Array.");
-		System.out.println();
-
-	    // Vertical order of binary tree
-//		tree2 = new MyBinaryTree();
-//		System.out.println("Vertical order of tree: " + tree2.verticalOrder());
-//		System.out.println();
-		
-		int[] addends = new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26};
-		List<List<Integer>> addendsOfSum42 = findAllWithSum(42, addends);
-		
-		List<List<Integer>> rings = new ArrayList<>();
-		List<Integer> ring1 = Arrays.asList(3, 4, 6, 7, 8, 10, 11, 13, 14, 15, 17, 21);
-		List<Integer> ring2 = Arrays.asList(3, 4, 7, 8, 9, 11, 12, 14, 15, 18, 20, 21, 26);
-		List<Integer> ring3 = Arrays.asList(2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 19, 21, 22, 26);
-		List<Integer> ring4 = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16);
-		rings.add(ring1);
-		rings.add(ring2);
-		rings.add(ring3);
-		rings.add(ring4);
-		
-//		Map<Integer, List<List<Integer>>> rays = solveGrecianDial();
-//		System.out.println("Total possible combinations: " + rays.values().stream().map(list -> list.size()).mapToInt(size -> size).sum());
-//
-//		rays.entrySet().forEach(e -> {
-//			System.out.println("Ring 4 value: " + e.getKey() + ", combinations: " + e.getValue().size());
-//			System.out.println(e.getValue());
-//		});
 	}
-	
-	private static List<List<Integer>> findAllWithSum(int sum, int[] addends) {
-		
-		for (int i = 0; i < addends.length; i++) {
-			for (int j = i + 1; j < addends.length; j++) {
-				
+
+	private static void findBooleanParentheses(String str1) {
+
+		/*
+		 * Determine if a string contains boolean parenthesization
+		 */
+		int k;
+		int i;
+		int j;
+		int strLen = str1.length();
+		int dp[][][]=new int[2][strLen][strLen];
+		char s1[] = str1.toCharArray();
+		for (i = 0; i < 2; i++) {
+			for (j = 0; j < strLen; j++) {
+				for (k = 0; k < strLen; k++) {
+					dp[i][j][k]= -1;
+				}
 			}
 		}
-		
-		return null;
+
+		int numTrue = booleanParentheses(str1, 0, strLen - 1, true, dp);
+		System.out.println("Parentheses true: " + numTrue);
+		System.out.println();
+	}
+
+	private static void findPythagoreanTriplet(int[] nums) {
+
+		/*
+		 * Determine if an array of numbers contains a pythagorean triplet
+		 */
+
+		// Convert each element to its square
+		List<Integer> squares = IntStream.of(nums).map(n -> n * n).boxed().collect(Collectors.toList());
+
+		// See if sum of any two equals any of the others
+		boolean triplet = false;
+		int i  = 0;
+		int j;
+		while (!triplet && i < squares.size()) {
+			for (j = i + 1; j < squares.size(); j++) {
+				if (squares.contains(squares.get(i) + squares.get(j))) {
+					triplet = true;
+					break;
+				}
+			}
+			i++;
+		}
+		System.out.println("Pythagorean triplet: " + triplet);
+		System.out.println();
+	}
+
+	private static void solveStockSpanProblem(int[] arr) {
+
+		/*
+		 * Solve the stock span problem
+		 */
+		int i;
+		int j;
+		printArray("Stock values: ", arr);
+		Integer[] spans = new Integer[arr.length];
+		for (i = arr.length - 1; i >= 0; i--) {
+			int currVal = arr[i];
+			j = i - 1;
+			int span = 1;
+			while (j >= 0 && arr[j--] <= currVal) {
+				span++;
+			}
+			spans[i] = span;
+		}
+		final StringBuilder s = new StringBuilder();
+		Arrays.asList(spans).forEach(sp -> s.append(sp).append(" "));
+		System.out.println("Spans: " + s);
+		System.out.println();
+	}
+
+	private static StringBuilder findLargestElements(int numLargest) {
+
+		/*
+		 * Print given number of largest elements in an array (with stream and with priority queue)
+		 */
+		int[] arr4 = { 114, 59, 669, 996, 1024, 336, 6547, 432, 225, 336, 669, 996, 888, 226 };
+		int[] largest = IntStream.of(arr4).sorted().skip(arr4.length - numLargest).toArray();
+		final StringBuilder s = new StringBuilder();
+		s.setLength(0);
+		int i = numLargest - 1;
+		while (i >= 0) {
+			s.append(largest[i--]).append(" ");
+		}
+		System.out.println(numLargest + " largest with stream: " + s);
+		System.out.println();
+
+		Queue<Integer> q = new PriorityQueue<>(arr4.length, Collections.reverseOrder());
+
+		for (i = 0; i < arr4.length; i++) {
+			q.add(arr4[i]);
+		}
+		s.setLength(0);
+		for (i = 0; i < numLargest; i++) {
+			s.append(q.poll()).append(" ");
+		}
+		System.out.println(numLargest + " largest with priority queue: " + s);
+		System.out.println();
+		return s;
+	}
+
+	private static void calculateEditDistance(String str1, String str2) {
+
+		/*
+		 * Edit distance of two strings
+		 */
+		System.out.println("String 1: " + str1);
+		System.out.println("String 2: " + str2);
+		System.out.println("Edit distance: " + editDistance(str1, str2));
+		System.out.println();
+	}
+
+	private static void findSmallestWindow(String str1, String str2) {
+
+		/*
+		 * Find the smallest window of a string containing all characters of another string
+		 */
+		int i;
+		int subArrSize;
+		char[] chars1 = new char[str1.length()];
+		char[] chars2 = new char[str2.length()];
+		str1.getChars(0, str1.length(), chars1, 0);
+		str2.getChars(0, str2.length(), chars2, 0);
+		List<String> split2 = Arrays.asList(str2.split(""));
+		subArrSize = str2.length();
+		i = 0;
+		String window = "";
+		// Scan str1 in pieces starting from length of str2 and growing until/if all characters found
+		while (window.isEmpty() && subArrSize < chars1.length) {
+			while (i + subArrSize <= chars1.length) {
+				// Check forward sub arrays
+				List<String> str3 = Arrays.asList(String.copyValueOf(chars1, i++, subArrSize).split(""));
+				if (str3.containsAll(split2)) {
+					window = str3.stream().reduce("", (a, b) -> a.concat(b));
+					break;
+				}
+			}
+			i = 0;
+			subArrSize++;
+		}
+		System.out.println("Smallest window: " + window);
+		System.out.println();
+	}
+
+	private static void addLinkedLists() {
+
+		/*
+		 * Add numbers represented by linked lists
+		 */
+		MyLinkedList list1 = new MyLinkedList();
+		MyLinkedList list2 = new MyLinkedList();
+
+		// 3459 & 127
+		list1.push(9);
+		list1.push(5);
+		list1.push(4);
+		list1.push(3);
+		list2.push(7);
+		list2.push(2);
+		list2.push(1);
+
+		System.out.println("List1: " + list1.toString());
+		System.out.println("List2: " + list2.toString());
+
+		MyLinkedList sumList = addTwoLists(list1, list2);
+		System.out.println("List1 + List2: " + sumList.toString());
+		System.out.println();
+	}
+
+	private static void countOccurrences(int digit, int max) {
+
+		// Count number of times a digit appears in series of numbers
+		final StringBuilder s = new StringBuilder();
+		IntStream.rangeClosed(0, max).forEach(num -> s.append(num));
+		System.out.println("Digits as string: " + s.toString());
+		System.out.println("Count of " + digit + ": " + s.chars().filter(c -> Character.getNumericValue(c) == digit).count());
+		System.out.println();
+	}
+
+	private static void trackMinValueOfStack(int maxElements) {
+		// Special stack that tracks min value
+		SpecialStack stack = new SpecialStack(maxElements);
+		int z;
+		for (z = 0; z < maxElements; z++) {
+			int item = (int) Math.round(Math.random() * 10 * Math.random() * 100);
+			System.out.println("Pushed: " + stack.push(item));
+		}
+		System.out.println("Initial min: " + stack.getMin());
+		for (z = 0; z < maxElements; z++) {
+			System.out.println("Min: " + stack.getMin() + ", Popped: " + stack.pop());
+		}
+		System.out.println();
+	}
+
+	private static void reverseLinkedList(List<Integer> list) {
+
+		/*
+		 * Reverse groups of items in linked list
+		 */
+		printList("List: ", list);
+		LinkedList<Integer> l1 = new LinkedList<Integer>();
+		l1.addAll(list);
+		LinkedList<Integer> l2 = (LinkedList<Integer>) l1.clone();
+		int partSize = 3;
+		int partNums = (int) Math.ceil((double)l1.size() / partSize);
+		int[][] arrMain = new int[partNums][partSize];
+		int partIndex = partSize - 1;
+		int partNum = 0;
+		int offset = 0;
+		Iterator<Integer> iter = l1.iterator();
+		while (iter.hasNext()) {
+			int elem = iter.next();
+			//arrMain[partNum][partIndex--] = elem;
+			while (partIndex >= l1.size()) partIndex--;
+			l2.set(partIndex--, elem);
+			// This part is reversed - move on to next part
+			if (partIndex < 0 || partIndex <= (offset - partSize)) {
+				partNum++;
+				offset = ((partNum + 1) * partSize) - 1;
+				partIndex = offset;
+			}
+		}
+
+		// Put the reversed parts back into linked list
+//		for (int x = 0; x < partNums; x++) {
+//			for (int y = 0; y < partSize; y++) {
+//				l2.add(arrMain[x][y]);
+//			}
+//		}
+
+		printList("Reversed list: ", l2);
+		System.out.println();
+	}
+
+	private static void findFactorial(int i) {
+		// Factorial
+		System.out.println(i + " factorial: " + factorial(i));
+		System.out.println();
+	}
+
+	private static void mergeSortedArrays(int[] arr1, int[] arr2) {
+
+		/*
+		 *  Merge sorted arrays
+		 */
+		printArray("Array values: ", arr1);
+		printArray("Array values: ", arr2);
+		Integer[] arr3 = new Integer[arr1.length + arr2.length];
+		int i = 0;
+		int j = 0;
+		int k = 0;
+
+		while (i < arr1.length || j < arr2.length) {
+			if (i < arr1.length && j < arr2.length) {
+				// // Not at the end of either - keep checking
+				// Put smaller value into merge array and move to next element in that array
+				if (arr1[i] < arr2[j]) {
+					arr3[k] = arr1[i++];
+				}
+				else {
+					arr3[k] = arr2[j++];
+				}
+			}
+			else if (i < arr1.length) {
+				// Reached end of second array so add the rest of first array to merge array
+				arr3[k] = arr1[i++];
+			}
+			else {
+				// Reached end of first array so add the rest of second array to merge array
+				arr3[k] = arr2[j++];
+			}
+			k++;
+		}
+
+		System.out.println("Merged sorted arrays: " + Arrays.asList(arr3).toString());
+	}
+
+	private static void findNonRepeatingElements(int[] arr) {
+		/*
+		 *  Find non-repeating element
+		 *
+		 *  Hold repeats in list
+		 *  Iterate array from start
+		 *  Iterate array a second time starting from next element after first iteration index
+		 *  If end of second iteration is complete without an element equal to element from
+		 *  first iteration, then element from first iteration is non-repeating
+		 */
+		printArray("Array values: ", arr);
+		List<Integer> repeats = new ArrayList<>();
+		for (int i = 0; i < arr.length; i++) {
+			if (repeats.contains(arr[i])) {
+				continue;
+			}
+			int j;
+			for (j = i + 1; j < arr.length; j++) {
+				if (!repeats.contains(arr[j]) && arr[i] == arr[j]) {
+					repeats.add(arr[i]);
+					break;
+				}
+			}
+			if (j == arr.length) {
+				// Non-repeating
+				System.out.println("Found a non-repeat: " + arr[i]);
+				break;
+			}
+		}
+	}
+
+	private static void findMinElements(int[] arr, int limit) {
+		/*
+		 *  Find n minimum elements
+		 *
+		 *  Sort unique values in array and take first n
+		 *  Stream distinct, sorted and limit does the job
+		 */
+		printArray("Array values: ", arr);
+		int[] mins = IntStream.of(arr).distinct().sorted().limit(limit).toArray();
+		System.out.println("First min: " + mins[0] + ", Second min: " + mins[1]);
+		System.out.println();
+	}
+
+	private static void printArray(String label, int[] arr) {
+		System.out.println(label + IntStream.of(arr).boxed().collect(Collectors.toList()));
+		System.out.println();
+	}
+
+	private static void printArray(String label, String[] anagrams) {
+		System.out.println(label + Arrays.asList(anagrams));
+		System.out.println();
+	}
+
+	private static void printList(String label, List<Integer> list) {
+		System.out.println(label + list.toString());
+		System.out.println();
+	}
+
+	private static void findAllWithSum(int sum, int[] addends) {
+		// TODO - implement this
+		/*
+		 * Find all combinations of numbers in an array that sum to a given value
+		 *
+		 * Iterate the array and sum each set of two numbers
+		 * This is stored in a map of the sum and the two numbers that make it up
+		 */
+//		for (int i = 0; i < addends.length; i++) {
+//			for (int j = i + 1; j < addends.length; j++) {
+//
+//			}
+//		}
+//
+//		return null;
+		// create a sorted list to easily prune branches that exceed the target sum
+		List<Integer> l = IntStream.of(addends).boxed().sorted(Integer::compareTo).collect(Collectors.toList());
+		backtrack(l, sum, 0, new ArrayList<>(), 0);
+	}
+
+	private static void backtrack(List<Integer> numbers, int target, int currentSum, List<Integer> currentList, int startIndex) {
+		// Base case: if current sum matches target, print the valid subset
+		if (currentSum == target) {
+			System.out.println("Combination found: " + currentList);
+			return;
+		}
+
+		// Loop through the remaining candidates
+		for (int i = startIndex; i < numbers.size(); i++) {
+			int num = numbers.get(i);
+
+			// Optimization: If adding the next smallest number exceeds target, break the loop
+			if (currentSum + num > target) {
+				break;
+			}
+
+			// Skip duplicate elements to avoid printing duplicate subsets
+			if (i > startIndex && numbers.get(i).equals(numbers.get(i - 1))) {
+				continue;
+			}
+
+			// Include the current element
+			currentList.add(num);
+
+			// Recursively search with the updated sum (i + 1 ensures each element is used once)
+			backtrack(numbers, target, currentSum + num, currentList, i + 1);
+
+			// Backtrack: Remove the element before the next iteration
+			currentList.remove(currentList.size() - 1);
+		}
 	}
 	
 	private static String findCompoundRoots(String[] words) {
@@ -597,7 +809,7 @@ public class AlgorithmsMain {
 		return null;
 	}
 
-	public static int calcFreq(int arr[], int key) {
+	public static int calculateFrequency(int arr[], int key) {
 		
 		// Finding the (min) index of the first occurrence
 		int arrSize = arr.length;
@@ -632,6 +844,8 @@ public class AlgorithmsMain {
 		if (result == -1 || result1 == -1)
 			return (result1 - result);
 
+		System.out.println("The key \""+ key + "\" occurs " + (result1 - result + 1) + " times in the array");
+		System.out.println();
 		return (result1 - result + 1);
 	}
 
@@ -640,7 +854,7 @@ public class AlgorithmsMain {
 	 * 
 	 * Flatten matrix into 1-d array then binary search
 	 */
-	private static boolean findInSortedMatrix(int[][] matrix, int target) {
+	private static void findInSortedMatrix(int[][] matrix, int target) {
 		
 		int numRows = matrix.length;
 		int numCols = matrix[0].length;
@@ -649,7 +863,8 @@ public class AlgorithmsMain {
 		int mid = 0;
 		int row;
 		int col;
-		
+
+		String foundIt = "Not found";
 		while (min <= max) {
 			mid = (min + max) / 2;
 			row = mid / numCols;	// ?
@@ -661,23 +876,23 @@ public class AlgorithmsMain {
 				min = mid + 1;
 			}
 			else {
-				// Found it
-				return true;
+				foundIt = "Found at row " + row + ", col " + col;
 			}
 		}
-				
-		return false;
+
+        System.out.println("Search sorted matrix for " + target + ": " + foundIt);
+		System.out.println();
 	}
 
 	/*
-	 * Duplicate values in an array
+	 * Find duplicate values in an array
 	 * 
 	 * Sort values in input
 	 * Iterate values and increment second iteration from current value until it finds a different value
 	 * If second iteration doesn't make it to the end, we have a duplicate value
 	 */
-	private static List<Integer> findDuplicates(int[] arr) {
-		
+	private static void findDuplicates(int[] arr) {
+
 		List<Integer> dups = new ArrayList<>();
 		Arrays.sort(arr);
 		for (int i = 0; i < arr.length; i++) {
@@ -692,20 +907,22 @@ public class AlgorithmsMain {
 				dups.add(arr[i]);
 			}
 		}
-		
-		return dups;
+
+		System.out.println("Duplicates: " + dups);
+		System.out.println();
 	}
 
 	/*
-	 * Find anagrams in an array
+	 * Find and group anagrams in an array of strings
 	 * 
 	 * Sort values in input
 	 * Any two or more sorted values that match are anagrams
 	 * Retain indexes from input to map back to unsorted values
 	 */
-	private static List<String> findAndGroupAnagrams(String[] anagrams) {
-		
+	private static void findAndGroupAnagrams(String[] anagrams) {
+
 		// Hold sorted version of values with matching input indexes
+		printArray("Array values: ", anagrams);
 		Map<String, List<Integer>> sorted = new HashMap<>();
 		for (int i = 0; i < anagrams.length; i++) {
 			char[] c = anagrams[i].toCharArray();
@@ -721,15 +938,16 @@ public class AlgorithmsMain {
 		}
 		
 		StringBuilder s = new StringBuilder();
-		List<String> ret = sorted.values().stream().filter(l -> l.size() > 1).map(l -> {
+		List<String> groupedAnagrams = sorted.values().stream().filter(l -> l.size() > 1).map(l -> {
 			s.setLength(0);
 			s.append("[ ");
 			l.forEach(i -> s.append(anagrams[i]).append(" "));
 			s.append("]");
 			return s.toString();
 		}).collect(Collectors.toList());
-		
-		return ret;
+
+		System.out.println("Grouped anagrams: " + groupedAnagrams);
+		System.out.println();
 	}
 
 	/*
@@ -739,18 +957,22 @@ public class AlgorithmsMain {
 	 * If not equal, then not a palindrome
 	 * Break at the middle to optimize
 	 */
-	private static boolean palindrome(String str) {
+	private static boolean isPalindrome(String str) {
 		
 		int j = str.length() - 1;
 		for (int i = 0; i < str.length(); i++) {
 			if (str.charAt(j--) != str.charAt(i)) {
+				System.out.println(str + " is not a palindrome");
+				System.out.println();
 				return false;
 			}
 			if (j <= i) {
 				break;
 			}
 		}
-		
+
+		System.out.println(str + " is a palindrome");
+		System.out.println();
 		return true;
 	}
 	
@@ -763,7 +985,7 @@ public class AlgorithmsMain {
 	 * If removing more than k characters, then not k-palindrome 
 	 * Break at the middle to optimize
 	 */
-	private static boolean kPalindrome(String str, int k) {
+	private static boolean isKPalindrome(String str, int k) {
 		
 		if (k < 0) {
 			return false;
@@ -774,25 +996,26 @@ public class AlgorithmsMain {
 				// Try removing charAt(i)
 				StringBuilder s = new StringBuilder(str);
 				s.deleteCharAt(i);
-				if (!kPalindrome(s.toString(), k - 1)) {
+				if (!isKPalindrome(s.toString(), k - 1)) {
 					// Try removing charAt(j)
 					s = new StringBuilder(str);
 					s.deleteCharAt(j);
-					return kPalindrome(s.toString(), k - 1);
+					return isKPalindrome(s.toString(), k - 1);
 				}
 			}
 			if (--j <= i) {
 				break;
 			}
 		}
-		
+
+		System.out.println(str + " is a " + k + "-palindrome");
+		System.out.println();
 		return true;
 	}
 
 	/*
-	 * Find factorial value of a number
-	 * 
-	 * Recursive
+	 * Recursively find the factorial value of a number
+	 *
 	 * Valid values are positive integers
 	 * Factorial of 0 = 1 (definition)
 	 * If number = 1 factorial = 1
@@ -1143,7 +1366,7 @@ public class AlgorithmsMain {
 		
 		// 5 levels, 1 (index 0) on bottom, 5 (index 4) on top
 		// 12 columns/rays
-		// 4 rings, 1 (index 3) outermost, 4 (index 0) inner most
+		// 4 rings, 1 (index 3) outer-most, 4 (index 0) inner-most
 		int[][][] columns = new int[5][12][4];
 
 		// Level 5
@@ -1649,7 +1872,7 @@ public class AlgorithmsMain {
 		
 		return ring1Sum + ring2Sum + ring3Sum + ring4Sum;
 	}
-	
+
 	
 //	List<List<Integer>> rings = new ArrayList<>();
 //	List<Integer> ring1 = Arrays.asList(3, 4, 6, 7, 8, 10, 11, 13, 14, 15, 17, 21);

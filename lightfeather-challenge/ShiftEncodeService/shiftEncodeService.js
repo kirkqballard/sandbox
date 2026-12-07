@@ -33,17 +33,18 @@ app.post('/api/encode', (req, res) => {
     const encodedMessage = shiftEncode(messageJson);
     messageJson['EncodedMessage'] = encodedMessage;
 
-    // Persist the json to the file system
+    // Persist first, then send exactly one response. A write error after a
+    // 200 would report success for a message that was not saved, and Express
+    // would throw when the error path tried to send again.
     fs.writeFile('encodedMessage.json', JSON.stringify(messageJson), function (err) {
         if (err) {
             res.status(500).send(returnJson) // Could send err.message instead
             return;
         }
         console.log('Encoded message saved to file encodedMessage.json.');
+        returnJson['EncodedMessage'] = encodedMessage;
+        res.status(200).send(returnJson);
     });
-
-    returnJson['EncodedMessage'] = encodedMessage;
-    res.status(200).send(returnJson);
 });
 
 /*
