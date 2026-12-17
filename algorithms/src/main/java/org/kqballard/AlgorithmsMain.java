@@ -20,7 +20,36 @@ import org.kqballard.MyLinkedList.Node;
 
 public class AlgorithmsMain {
 
+	interface Algorithm { void run(); }
+
+	// TODO - Fix the algorithm methods to either not require parameters or to support them as input at runtime
+	//  Also add more algorithms to the map below and implement them in this class
+//	private static final Map<String, Algorithm> ALGORITHMS = Map.of(
+//			"min-elements", AlgorithmsMain::findMinElements,
+//			"non-repeating", AlgorithmsMain::findNonRepeatingElements,
+//			"merge-sorted", AlgorithmsMain::mergeSortedArrays,
+//			//...
+//			"all", AlgorithmsMain::runAll
+//	);
+//
+//	private static void runAll() {
+//		ALGORITHMS.entrySet().stream()
+//				.filter(e -> !"all".equals(e.getKey()))
+//				.forEach(e -> e.getValue().run());
+//	}
+
 	static void main(String[] args) {
+
+//		if (args.length == 0) {
+//			System.out.println("Available: " + ALGORITHMS.keySet());
+//			return;
+//		}
+//
+//		for (String arg : args) {
+//			Algorithm a = ALGORITHMS.get(arg.toLowerCase());
+//			if (a == null) throw new IllegalArgumentException("Unknown algorithm: " + arg);
+//			a.run();
+//		}
 
         int[] arr0 = { 114, 114, 669, 996, 114, 336, 6547, 669, 225, 336, 669, 996, 669, 225 };
 		int limit = 2;
@@ -1295,18 +1324,19 @@ public class AlgorithmsMain {
 	}
 
 	private static int editDistance(String s1, String s2) {
-		
+
+		// Create a 2D array to store results of subproblems
 		int[][] dist = new int[s1.length() + 1][s2.length() + 1];
 		int x;
 		int y;
+		// Initialize the first row and column of the array
 		for (x = 0; x <= s1.length(); x++) {
-			// 
 			dist[x][0] = x;
 		}
 		for (y = 0; y <= s2.length(); y++) {
-			// 
 			dist[0][y] = y;
 		}
+		// Calculate the cost of deletions, insertions and/or substitutions for each character in both strings
 		int subCost;
 		for (x = 0; x < s1.length(); x++) {
 			for (y = 0; y < s2.length(); y++) {
@@ -2015,4 +2045,109 @@ public class AlgorithmsMain {
 //	
 //	return rayMap;
 
+/*
+	java functional interface when to use
+			Use a Java functional interface whenever you want to pass behavior as data (using a lambda expression or method reference) instead of writing boilerplate classes or anonymous inner classes.
+
+	A functional interface is any interface with exactly one abstract method (and optional default or static methods), serving as the target type for lambdas.
+
+	Common Scenarios to Use Them
+	Working with Java Streams and Collections. Methods like .filter(), .map(), and .forEach() expect built-in functional interfaces (Predicate, Function, Consumer) so you can define data transformations inline.
+	Replacing Anonymous Inner Classes. When implementing single-method interfaces like Runnable, Callable, or Comparator, a functional interface lets you pass () -> doWork() instead of a multi-line anonymous class.
+	Implementing the Strategy Pattern. If a method handles setup/teardown logic (like database transactions, retries, or logging) and needs the caller to supply the core action, accept a functional interface as a parameter rather than creating multiple subclasses.
+	Lazy Evaluation and Deferred Execution. Use a Supplier<T> when an expensive value should only be computed if a certain condition is met (e.g., Optional.orElseGet(() -> expensiveCall())).
+	Asynchronous Callbacks and Event Listeners. Pass Consumer or Runnable callbacks to define what happens when an async task or UI event finishes.
+			Built-in vs. Custom @FunctionalInterface
+	Use java.util.function by default. Java provides standard interfaces for most shapes—such as Predicate<T>, Function<T, R>, Consumer<T>, and Supplier<T>—as detailed in this GeeksforGeeks guide to Java functional interfaces. Several developers on Stack Overflow note that reusing these standard interfaces makes methods immediately familiar to callers.
+	Create a custom @FunctionalInterface for domain clarity or checked exceptions. As one developer points out on Software Engineering Stack Exchange, a custom interface (like OrderValidator instead of Predicate<Order>) enforces clearer domain intent. Custom interfaces are also necessary when your lambda needs to throw a checked exception (which standard java.util.function interfaces do not declare) or take three or more arguments.
+
+		// LinkedHashMap keeps insertion order so "all" runs predictably
+		private static final Map<String, Consumer<Scanner>> ALGORITHMS = new LinkedHashMap<>();
+
+		static {
+			ALGORITHMS.put("min-elements", scanner -> {
+				int[] arr = readIntArray(scanner, "Enter numbers (space-separated): ");
+				int limit = readInt(scanner, "Enter limit: ");
+				findMinElements(arr, limit);
+			});
+
+			ALGORITHMS.put("non-repeating", scanner -> {
+				int[] arr = readIntArray(scanner, "Enter numbers (space-separated): ");
+				findNonRepeatingElements(arr);
+			});
+
+			ALGORITHMS.put("merge-sorted", scanner -> {
+				int[] arr1 = readIntArray(scanner, "Enter first sorted array (space-separated): ");
+				int[] arr2 = readIntArray(scanner, "Enter second sorted array (space-separated): ");
+				mergeSortedArrays(arr1, arr2);
+			});
+
+			ALGORITHMS.put("all", AlgorithmsMain::runAll);
+		}
+
+		public static void main(String[] args) {
+			// try-with-resources automatically closes System.in when done
+			try (Scanner scanner = new Scanner(System.in)) {
+				System.out.println("Available algorithms: " + ALGORITHMS.keySet());
+				System.out.print("Choose an algorithm: ");
+				String choice = scanner.nextLine().trim();
+
+				Consumer<Scanner> action = ALGORITHMS.get(choice);
+				if (action != null) {
+					action.accept(scanner); // Triggers the lambda and passes the Scanner
+				} else {
+					System.out.println("Unknown algorithm: " + choice);
+				}
+			}
+		}
+
+		// --- Scanner Helper Methods ---
+
+		private static int[] readIntArray(Scanner scanner, String prompt) {
+			System.out.print(prompt);
+			String line = scanner.nextLine().trim();
+			if (line.isEmpty()) {
+				return new int[0];
+			}
+			return Arrays.stream(line.split("\\s+"))
+					.mapToInt(Integer::parseInt)
+					.toArray();
+		}
+
+		private static int readInt(Scanner scanner, String prompt) {
+			System.out.print(prompt);
+			// Read full line and parse instead of nextInt() to avoid newline bugs
+			return Integer.parseInt(scanner.nextLine().trim());
+		}
+
+		// --- Your Existing Algorithm Methods ---
+
+		private static void runAll(Scanner scanner) {
+			ALGORITHMS.forEach((name, algorithm) -> {
+				if (!name.equals("all")) {
+					System.out.println("\n--- Running: " + name + " ---");
+					algorithm.accept(scanner);
+				}
+			});
+		}
+
+		private static void findMinElements(int[] arr, int limit) {
+			System.out.println("Running findMinElements on " + Arrays.toString(arr) + " with limit " + limit);
+		}
+
+		private static void findNonRepeatingElements(int[] arr) {
+			System.out.println("Running findNonRepeatingElements on " + Arrays.toString(arr));
+		}
+
+		private static void mergeSortedArrays(int[] arr1, int[] arr2) {
+			System.out.println("Running mergeSortedArrays on " + Arrays.toString(arr1) + " and " + Arrays.toString(arr2));
+		}
+
+
+	Two Important Scanner Tips Used Above
+
+	• Always use scanner.nextLine() and parse it manually: Mixing scanner.nextInt() with scanner.nextLine() is a classic Java pitfall—nextInt() leaves the trailing Enter (\n) in the input buffer, causing the very next nextLine() to immediately return an empty string. Reading full lines with nextLine() and calling Integer.parseInt(...) avoids that bug completely.
+	• Share one Scanner(System.in) instance: Never create and close separate Scanner(System.in) objects inside individual methods—closing a Scanner also closes the underlying System.in stream, which breaks any subsequent reads in the program.
+
+*/
 }
