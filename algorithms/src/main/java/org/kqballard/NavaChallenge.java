@@ -55,19 +55,20 @@ class NavaChallenge {
             NavaChallenge::disabledEligible
     );
 
-    private static boolean disabledEligible(Applicant applicant) {
-        return applicant.disabled && applicant.income <= INCOME_THRESHOLDS.get(applicant.householdSize) + 5000;
+    private static int incomeThreshold(int householdSize) {
+        if (householdSize < 1) {
+            throw new IllegalArgumentException("Household size must be greater than 0");
+        }
+        return INCOME_THRESHOLDS.get(Math.min(householdSize, 4));
     }
 
     private static boolean incomeEligible(Applicant applicant) {
-        if (applicant.householdSize == 0) {
-            throw new IllegalArgumentException("Household size must be greater than 0");
-        }
-        Integer i = INCOME_THRESHOLDS.get(applicant.householdSize);
-        if (i != null) {
-            return applicant.income <= i;
-        }
-        return false;
+        return applicant.income <= incomeThreshold(applicant.householdSize);
+    }
+
+    private static boolean disabledEligible(Applicant applicant) {
+        return applicant.disabled
+                && applicant.income <= incomeThreshold(applicant.householdSize) + 5000;
     }
 
     private static boolean pregnancyEligible(Applicant applicant) {
