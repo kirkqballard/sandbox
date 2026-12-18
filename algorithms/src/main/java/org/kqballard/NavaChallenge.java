@@ -59,7 +59,7 @@ class NavaChallenge {
         if (householdSize < 1) {
             throw new IllegalArgumentException("Household size must be greater than 0");
         }
-        return INCOME_THRESHOLDS.get(Math.min(householdSize, 4));
+        return INCOME_THRESHOLDS.get(Math.min(householdSize, MAX_HOUSEHOLD_SIZE));
     }
 
     private static boolean incomeEligible(Applicant applicant) {
@@ -85,6 +85,11 @@ class NavaChallenge {
             3, 30000,
             4, 36000
     );
+
+    private static final int MAX_HOUSEHOLD_SIZE =
+            INCOME_THRESHOLDS.keySet().stream()
+                    .max(Integer::compareTo)
+                    .orElseThrow(() -> new IllegalStateException("Income thresholds must not be empty"));
 
     public static void main(String[] args) {
         List<Applicant> applicants = new ArrayList<>(List.of(
